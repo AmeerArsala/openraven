@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>openraven: thirty puzzles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="head"><canvas id="mark" title="press" aria-hidden="true"></canvas><div id="sheafWrap"><canvas id="sheaf" aria-hidden="true"></canvas></div><h1>openraven</h1></header>
+
+<section class="chapter" id="c0">
+  <p class="l">Large models learn patterns from enormous amounts of data. Can a small system learn the <i>rule</i> instead, from thirty examples, on an ordinary computer, and then say what the rule is?</p>
+  <p class="l">openraven is an open-source rule learner built on <a href="https://ncatlab.org/nlab/show/topos" target="_blank" rel="noopener">topos theory</a>. Every step of how it works is on this page.</p>
+  <p class="l"><button id="start" type="button">start</button></p>
+  <p class="l say" id="status"></p>
+</section>
+
+<section class="chapter" id="c1">
+  <p class="say l">1 &middot; puzzles to learn from</p>
+  <h2 class="l">Learning the rule, not the pattern</h2>
+  <p class="l">Small neural networks struggle with abstract reasoning. Here we compare two small learners on Raven matrices, the puzzles of IQ tests: a minimal transformer, and the <i>rule learner</i>, which first builds a language for the puzzles (a <a href="https://en.wikipedia.org/wiki/Domain-specific_language" target="_blank" rel="noopener">DSL</a>, here the internal language of a topos), then learns in it.</p>
+  <div class="hero">
+    <div><canvas id="one" class="l pz"></canvas><canvas id="cands" class="l pz"></canvas><p class="say" id="ansCap" hidden>The answer, in place.</p></div>
+    <div>
+      <p class="l">The ninth cell is missing. What it holds follows from the other eight. One of the eight pictures below belongs there.</p>
+      <p class="l">The task: choose the right picture and, for extra credit, state the <i>actual rule</i> the cells follow.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="c2">
+  <p class="say l">2 &middot; learning</p>
+  <div class="split">
+    <div>
+      <h3 class="l">Live: a minimal transformer</h3>
+      <p class="l" id="liveA">We are training one for you on this server, now.</p>
+      <p class="say l" id="queueNote">One training runs at a time, so there may be a queue.</p>
+      <p class="l"><span class="led" id="ledA"></span>transformer <span class="stage" id="stA">waiting&hellip;</span></p>
+      <p class="l2" id="giveA">To give it a fighting chance, it gets <b class="nA">3,000</b> solved puzzles to learn from.</p>
+      <canvas id="dataA" class="l2 data"></canvas>
+      <p class="say l2" id="capA">&nbsp;</p>
+      <div id="barsA" class="bars" hidden>
+        <p class="say joule" id="jA">&nbsp;</p>
+        <div class="row"><canvas id="barA" class="bar"></canvas><span class="ok" id="okA"></span></div>
+        <p class="say" id="txtA">starting&hellip;</p>
+      </div>
+    </div>
+    <div>
+      <h3 class="l2" id="introB">The rule learner, same task, same server</h3>
+      <p class="l2" id="lineB"><span class="led" id="ledB"></span>rule learner <span class="stage" id="stB">waiting&hellip;</span></p>
+      <p class="l2" id="giveB">It gets <b class="nB">30</b> (against <b class="nA">3,000</b>).</p>
+      <canvas id="dataB" class="l2 data"></canvas>
+      <p class="say l2" id="capB">&nbsp;</p>
+      <div id="barsB" class="bars" hidden>
+        <p class="say joule" id="jB">&nbsp;</p>
+        <div class="row"><canvas id="barB" class="bar"></canvas><span class="ok" id="okB"></span></div>
+        <p class="say" id="txtB">learning&hellip;</p>
+        <p class="say" id="noteSlow"></p>
+      </div>
+      <div class="l2" id="lang"><p>In the learner&rsquo;s own terms, one row of the thirty reads:</p></div>
+      <div class="l2" id="rules"></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="c3">
+  <p class="say l">3 &middot; new puzzles</p>
+  <h2 class="l">Both, side by side, on twenty-four new puzzles</h2>
+  <p class="l"><span id="catch"></span> <span id="catchNew"></span> Solving them takes carrying a rule over to something it was never seen on. <span class="say" id="wait3"></span></p>
+  <div class="split" id="run" hidden>
+    <div id="colA">
+      <div class="cell"><canvas id="mxA" class="pz"></canvas><div><span class="led on"></span>transformer <span id="markA"></span><br><span class="marks" id="marksA"></span> <span id="tallyA"></span></div></div>
+      <table class="bill" id="billA" hidden>
+        <tr><td>puzzles to learn from</td><td id="bA1"></td></tr>
+        <tr><td>processor time to learn</td><td id="bA2"></td></tr>
+        <tr><td>energy to learn</td><td id="bA3"></td></tr>
+        <tr><td>new puzzles solved</td><td id="bA4"></td></tr>
+        <tr><td>familiar puzzles solved</td><td id="bA5"></td></tr>
+        <tr><td>what it keeps</td><td id="bA6"></td></tr>
+      </table>
+      <p class="say" id="noteA"></p>
+    </div>
+    <div id="colB">
+      <div class="cell"><canvas id="mxB" class="pz"></canvas><div><span class="led on"></span>rule learner <span id="markB"></span><br><span class="marks" id="marksB"></span> <span id="tallyB"></span></div></div>
+      <table class="bill" id="billB" hidden>
+        <tr><td>puzzles to learn from</td><td id="bB1"></td></tr>
+        <tr><td>processor time to learn</td><td id="bB2"></td></tr>
+        <tr><td>energy to learn</td><td id="bB3"></td></tr>
+        <tr><td>new puzzles solved</td><td id="bB4"></td></tr>
+        <tr><td>familiar puzzles solved</td><td id="bB5"></td></tr>
+        <tr><td>what it keeps</td><td id="bB6"></td></tr>
+      </table>
+    </div>
+  </div>
+  <p id="final"></p>
+  <p class="say" id="ablation"></p>
+</section>
+
+<section class="chapter" id="c4">
+  <p class="say l">4 &middot; the extra credit</p>
+  <h2 class="l">The actual rule</h2>
+  <p class="l">The learner generates a vocabulary of functions over the sorts of the task (how many shapes, where they sit, their kind, size and shade) and a space of formulas over them, then learns which formulas the puzzles obey. Its rules are formulas of one theory, true or false in each sort alike, which is why a rule seen on sizes can be recognised on kinds of shape. The next chapter shows how, in full.</p>
+  <p class="l">The transformer cannot <i>say</i> what rule a puzzle follows. The rule learner states it in first-order logic, for the puzzle it just solved:</p>
+  <div id="credit" class="l2"></div>
+  <p class="l2" id="energy"></p>
+</section>
+
+
+<section class="chapter" id="c5">
+  <p class="say l">5 &middot; how it works</p>
+  <h2 class="l">Nothing omitted</h2>
+  <p class="l">meu Labs keep the topos-theoretic part of their model private. openraven is an independent design, and this is all of it. The code is <code>src/openraven/topos/</code>.</p>
+
+  <h3 class="l">The site</h3>
+  <p class="l">A grid has regions: nine cells, three rows, three pairs of rows, and the whole. Ordered by inclusion they form a small category <i>C</i>, and the learner works in the topos of presheaves on it. A puzzle, read through one term (say, the size of the inner shape), is a sheaf there: over each region, the values its cells hold.</p>
+  <div class="l figure"><canvas id="siteFig" class="pz"></canvas><p class="say">The site. Black: the regions the eight known cells cover, the sieve <i>K</i>. The ninth cell, row 3, the pairs with row 3 and the grid are what the answer has to complete.</p></div>
+
+  <h3 class="l">The sorts, generated</h3>
+  <p class="l">A layout gives a few base objects: a set <i>S</i> of slots, with the cyclic action &sigma; that moves every slot one place round, and value objects for kind, size and shade. A panel is a partial map <i>S</i> &rharu; <i>A</i>. The vocabulary is generated by constructions every topos has: the <b>power object</b> of <i>S</i> (where the shapes are), its <b>cardinality</b> (how many), the <b>exponential</b> <i>A<sup>S</sup></i> (which value sits where), its <b>quotient</b> by all permutations of <i>S</i> (the multiset of values), and the <b>common value</b>, defined where the shapes agree.</p>
+
+  <h3 class="l">One theory, many models</h3>
+  <p class="l">Rules are formulas of one small theory <i>T</i>, with symbols +, &minus; and a step <i>s</i>. Every sort is a model of <i>T</i>, and each construction fixes how: in numbers, + adds and <i>s</i> counts one up; in the power object, + is the union, &minus; the difference, and <i>s</i> is &sigma;; on a multiset, <i>s</i> does nothing, because &sigma; is one of the permutations quotiented away. The learner generates the formulas from the signature: <span class="nF">131</span> of them, from &ldquo;stays the same&rdquo; to &ldquo;the third is the second minus 2&rdquo;. A formula is syntax, so it can be tested in any model. A rule learned on sizes is tested on kinds of shape: that is the transfer the new puzzles need.</p>
+
+  <h3 class="l">Truth is a sieve</h3>
+  <p class="l">In a topos, truth values live in the subobject classifier &Omega;. Here a rule&rsquo;s truth value is a <i>sieve</i>: the set of regions where the rule holds. On the eight known cells, the most a rule can reach is <i>K</i>: rows 1 and 2, and the two together. A rule is <i>in force</i> when it reaches <i>K</i>. The answer is the panel whose cell extends the known section so that the rules in force become true everywhere, &top;. For the puzzle above:</p>
+  <div class="l" id="truths"></div>
+
+  <h3 class="l">Learning</h3>
+  <p class="l">From each of the thirty solved grids, and for each term, the learner keeps the formula of shortest description whose truth value is &top;, and its atoms (its equations). The learned theory is every formula built from those atoms with &and;, and how often each was confirmed is a prior over them. A formula&rsquo;s description is its length, plus what it leaves unexplained, less the evidence for it: the learner prefers what is simple and what it has seen. A term that factors through another (how many = cardinality &compfn; where) does not vote once the other is pinned down. Kept per attribute instead, the same learner cannot carry a rule to a new sort, and fails the new puzzles: that comparison is chapter 3&rsquo;s last line.</p>
+
+  <h3 class="l">What this is, and is not</h3>
+  <p class="l say">Both learners read the puzzles&rsquo; scene descriptions (which shapes, where, of what size and shade), not pixels. The transformer has 1 layer, 4 heads, width 32 and about 9,000 weights; it is small, as in the original demo, and a larger one would do better on the familiar puzzles. Energy is processor time &times; 10 W per core, a round figure. Numbers over thousands of puzzles are in the README.</p>
+  <div class="end l2">
+    <p><a href="#" id="again">again, with other puzzles</a></p>
+    <p class="say">openraven is open source (MIT): an independent replication of <a href="https://meu-labs.net/raven/" target="_blank" rel="noopener">meu Labs&rsquo; thirty-puzzle demo</a>, with every step of the method in the open.</p>
+    <p class="say" id="credits">Puzzles: <span id="srcName"></span>. The puzzle format and splits follow A-I-RAVEN (M. Ma&#322;ki&#324;ski and J. Ma&#324;dziuk, <a href="https://arxiv.org/abs/2406.11061" target="_blank" rel="noopener">IJCAI 2025</a>; <a href="https://huggingface.co/datasets/mikmal/attributeless-i-raven" target="_blank" rel="noopener">data</a>), built on <a href="https://github.com/WellyZhang/RAVEN" target="_blank" rel="noopener">RAVEN</a> and <a href="https://github.com/husheng12345/SRAN" target="_blank" rel="noopener">I-RAVEN</a>.</p>
+  </div>
+</section>
+
+<div id="hint">scroll<span>&darr;</span></div>
+<script src="header.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
